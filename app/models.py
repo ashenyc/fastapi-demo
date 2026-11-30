@@ -1,16 +1,30 @@
 from pydantic import BaseModel
 
 
-class Item(BaseModel):
-    """POST 请求体模型。"""
+class ItemCreate(BaseModel):
+    """创建请求体。"""
+
+    name: str
+    price: float
+
+
+class ItemUpdate(BaseModel):
+    """更新请求体。"""
 
     name: str
     price: float
 
 
 class ItemResponse(BaseModel):
-    """GET 响应模型，与 SQLAlchemy ORM 模型分离。"""
+    """单个 Item 响应模型。"""
 
     id: int
     name: str
     price: float
+
+
+class ItemListResponse(BaseModel):
+    """列表响应模型，带总数。"""
+
+    total: int
+    items: list[ItemResponse]

@@ -32,3 +32,6 @@ dist/
 # 操作系统生成文件
 .DS_Store
 Thumbs.db
+
+# 本项目不需要提交的文件
+/test_main.http

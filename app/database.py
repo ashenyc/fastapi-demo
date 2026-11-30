@@ -44,10 +44,3 @@ async def init_db() -> None:
 async def get_db() -> AsyncGenerator[AsyncSession, None]:
     async with AsyncSessionLocal() as session:
         yield session
-
-
-# POST 接口暂未接入数据库，继续用内存字典模拟
-items_db: dict[int, dict] = {
-    1: {"name": "Apple", "price": 5.5},
-    2: {"name": "Banana", "price": 2.0},
-}
