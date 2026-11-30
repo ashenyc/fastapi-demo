@@ -28,3 +28,24 @@ class ItemListResponse(BaseModel):
 
     total: int
     items: list[ItemResponse]
+
+
+class UserCreate(BaseModel):
+    """注册请求体。"""
+
+    username: str
+    password: str
+
+
+class UserResponse(BaseModel):
+    """用户响应模型，不暴露密码。"""
+
+    id: int
+    username: str
+
+
+class Token(BaseModel):
+    """登录返回的 JWT。"""
+
+    access_token: str
+    token_type: str
